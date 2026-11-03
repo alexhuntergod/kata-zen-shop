@@ -1,6 +1,7 @@
 import { useEffect } from "react";
+import Router from "next/router";
 
-// Plasmic 设计里还没设定网址（href="#"）的菜单文字 → 对应页面
+// Plasmic 设计里还没设定网址（href="#" 或 "/#"）的菜单文字 → 对应页面
 // 以后在 Plasmic 里直接给链接设了页面，就会以 Plasmic 的为准，这里不会覆盖。
 export const NAV_LINKS = {
   "KATA ZEN": "/",
@@ -13,20 +14,33 @@ export const NAV_LINKS = {
   "认识配套": "/bundle",
 };
 
+const EMPTY = new Set([null, "", "#", "/#"]);
+const targetOf = (a) => NAV_LINKS[(a.textContent || "").replace(/\s+/g, " ").trim()];
+
 export default function NavLinks() {
   useEffect(() => {
     const apply = () => {
       document.querySelectorAll("a").forEach((a) => {
-        const href = a.getAttribute("href");
-        if (href && href !== "#") return;
-        const to = NAV_LINKS[(a.textContent || "").replace(/\s+/g, " ").trim()];
-        if (to) a.setAttribute("href", to);
+        const to = targetOf(a);
+        if (to && (EMPTY.has(a.getAttribute("href")) || a.dataset.kzNav)) {
+          if (a.getAttribute("href") !== to) a.setAttribute("href", to);
+          a.dataset.kzNav = to;
+        }
       });
+    };
+    const onClick = (e) => {
+      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const a = e.target.closest && e.target.closest("a[data-kz-nav]");
+      if (!a) return;
+      e.preventDefault();
+      e.stopPropagation();
+      Router.push(a.dataset.kzNav);
     };
     apply();
     const mo = new MutationObserver(apply);
     mo.observe(document.body, { childList: true, subtree: true });
-    return () => mo.disconnect();
+    document.addEventListener("click", onClick, true);
+    return () => { mo.disconnect(); document.removeEventListener("click", onClick, true); };
   }, []);
   return null;
 }
