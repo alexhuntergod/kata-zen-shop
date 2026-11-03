@@ -1,4 +1,5 @@
 import { CartProvider, CartDrawer } from "../components/cart";
+import NavLinks from "../components/navLinks";
 import "../styles/globals.css";
 
 export default function App({ Component, pageProps }) {
@@ -6,6 +7,7 @@ export default function App({ Component, pageProps }) {
     <CartProvider>
       <Component {...pageProps} />
       <CartDrawer />
+      <NavLinks />
     </CartProvider>
   );
 }
