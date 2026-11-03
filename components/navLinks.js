@@ -14,7 +14,8 @@ export const NAV_LINKS = {
   "认识配套": "/bundle",
 };
 
-const EMPTY = new Set([null, "", "#", "/#"]);
+// 空链接：""、"#"、"/#"，或 Plasmic 换页后变成的 "/当前页#"
+const isEmpty = (h) => h == null || h === "" || /^(\/[^#?]*)?#$/.test(h);
 const targetOf = (a) => NAV_LINKS[(a.textContent || "").replace(/\s+/g, " ").trim()];
 
 export default function NavLinks() {
@@ -22,7 +23,7 @@ export default function NavLinks() {
     const apply = () => {
       document.querySelectorAll("a").forEach((a) => {
         const to = targetOf(a);
-        if (to && (EMPTY.has(a.getAttribute("href")) || a.dataset.kzNav)) {
+        if (to && (isEmpty(a.getAttribute("href")) || a.dataset.kzNav)) {
           if (a.getAttribute("href") !== to) a.setAttribute("href", to);
           a.dataset.kzNav = to;
         }
@@ -38,7 +39,7 @@ export default function NavLinks() {
     };
     apply();
     const mo = new MutationObserver(apply);
-    mo.observe(document.body, { childList: true, subtree: true });
+    mo.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["href"] });
     document.addEventListener("click", onClick, true);
     return () => { mo.disconnect(); document.removeEventListener("click", onClick, true); };
   }, []);
