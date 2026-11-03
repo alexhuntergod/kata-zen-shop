@@ -1,0 +1,3 @@
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; background: #F6F2EB; color: #34302B; -webkit-font-smoothing: antialiased; }
+input, select, textarea, button { font-family: inherit; }
