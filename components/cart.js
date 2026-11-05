@@ -145,7 +145,7 @@ export function CartDrawer() {
       <div onClick={() => setOpen(false)} style={{ position: "absolute", inset: 0, background: "rgba(52,48,43,0.32)", opacity: open ? 1 : 0, transition: "opacity .45s ease" }} />
       <aside role="dialog" aria-label="购物袋" style={{
         position: "absolute", top: 0, right: 0, height: "100%", width: "min(440px, 100vw)", background: C.bg, color: C.ink,
-        fontFamily: "'Noto Sans SC', sans-serif", fontWeight: 300, letterSpacing: "0.04em",
+        fontFamily: "'Noto Serif SC', serif", fontWeight: 300, letterSpacing: "0.04em",
         transform: open ? "translateX(0)" : "translateX(100%)", transition: "transform .55s cubic-bezier(.22,.61,.36,1)",
         display: "flex", flexDirection: "column", boxShadow: open ? "-20px 0 60px rgba(52,48,43,0.08)" : "none",
       }}>

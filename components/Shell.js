@@ -6,7 +6,7 @@ export const serif = "'Noto Serif SC', serif";
 export default function Shell({ children }) {
   const { count, setOpen } = useCart();
   return (
-    <div style={{ minHeight: "100vh", background: C.bg, color: C.ink, fontFamily: "'Noto Sans SC', sans-serif", fontWeight: 300, letterSpacing: "0.04em", display: "flex", flexDirection: "column" }}>
+    <div style={{ minHeight: "100vh", background: C.bg, color: C.ink, fontFamily: "'Noto Serif SC', serif", fontWeight: 300, letterSpacing: "0.04em", display: "flex", flexDirection: "column" }}>
       <header style={{ padding: "28px clamp(20px,5vw,56px)", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 16 }}>
         <a href="/" style={{ fontSize: 13, letterSpacing: "0.18em", color: C.ink, textDecoration: "none" }}><span style={{ whiteSpace: "nowrap" }}>← 返回</span></a>
         <a href="/" style={{ fontFamily: serif, fontSize: "clamp(16px, 4.2vw, 22px)", letterSpacing: "clamp(0.24em, 1.2vw, 0.56em)", color: C.ink, textDecoration: "none", whiteSpace: "nowrap" }}>KATA ZEN</a>

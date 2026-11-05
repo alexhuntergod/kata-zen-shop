@@ -13,7 +13,7 @@ const COLOR = { paid: "#4E6B4A", pending: "#8A6D3B", failed: "#9A4A3A", awaiting
 
 export default function Orders({ orders, storageKind, mode }) {
   return (
-    <div style={{ fontFamily: "'Noto Sans SC', sans-serif", color: "#34302B", padding: "40px clamp(16px,4vw,48px)", background: "#F6F2EB", minHeight: "100vh" }}>
+    <div style={{ fontFamily: "'Noto Serif SC', serif", color: "#34302B", padding: "40px clamp(16px,4vw,48px)", background: "#F6F2EB", minHeight: "100vh" }}>
       <Head><title>订单 · Kata Zen</title><meta name="robots" content="noindex" /></Head>
       <h1 style={{ fontFamily: "'Noto Serif SC', serif", fontWeight: 300, letterSpacing: "0.14em", margin: 0 }}>订单</h1>
       <p style={{ fontSize: 12, color: "#6A645B" }}>senangPay：{mode === "live" ? "正式" : "测试 sandbox"} · 存储：{storageKind} · 共 {orders.length} 笔</p>

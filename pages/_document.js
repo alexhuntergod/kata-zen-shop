@@ -9,6 +9,8 @@ export default function Document() {
       </Head>
       <body style={{ margin: 0, background: "#F6F2EB" }}>
         <Main />
+        {/* 手机版自动微调（字号、留白、页首），只在屏幕 ≤640px 时生效 */}
+        <script src="/mobile-tune.js" />
         <NextScript />
       </body>
     </Html>
