@@ -76,9 +76,18 @@
       if (kids.length !== 2) continue;
       var cs = getComputedStyle(row);
       if (cs.display !== "flex" || !((cs.flexDirection === "row" && cs.flexWrap === "wrap") || cs.flexDirection === "column")) continue;
-      if (isPhoto(kids[0]) || !isPhoto(kids[1])) continue;
-      var sel = lastPlasmicClass(kids[1]);
-      if (sel && !seen[sel]) { seen[sel] = 1; css += sel + "{order:-1}"; }
+      var p0 = isPhoto(kids[0]), p1 = isPhoto(kids[1]);
+      if (p0 === p1) continue;
+      var photo = p1 ? kids[1] : kids[0], sel = lastPlasmicClass(photo);
+      if (!sel || seen[sel]) continue;
+      seen[sel] = 1;
+      var rule = p1 ? "order:-1;" : "";
+      // 手机上：照片延伸到屏幕两边（抵消外层的左右留白）
+      if (window.innerWidth <= BP) {
+        var pl = parseFloat(cs.paddingLeft) || 0, pr = parseFloat(cs.paddingRight) || 0;
+        rule += "margin-left:-" + pl + "px;margin-right:-" + pr + "px;max-width:none;flex:1 1 100%;width:auto;min-width:0;align-self:stretch;";
+      }
+      if (rule) css += sel + "{" + rule + "}";
     }
     return css;
   }
@@ -108,7 +117,7 @@
     var tag = document.getElementById(ID);
     if (!tag) { tag = document.createElement("style"); tag.id = ID; document.head.appendChild(tag); }
     var full = "@media (max-width:" + BP + "px){" + css + "}";
-    if (tag.textContent !== full) tag.textContent = full;
+    if (tag.textContent !== full) { tag.textContent = full; schedule(); }
     if (window.innerWidth <= BP) requestAnimationFrame(edgePass);
   }
 
