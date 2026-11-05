@@ -61,6 +61,28 @@
     return css;
   }
 
+  // 图文并排的一行（桌面版：文字在左、照片在右）→ 手机版照片放在文字上方
+  function isPhoto(el) {
+    if (!el) return false;
+    if (el.tagName === "IMG" || el.querySelector("img,picture,video")) return true;
+    var txt = (el.textContent || "").trim();
+    return /^\[/.test(txt) && /照片|图|photo/i.test(txt) && txt.length < 60;
+  }
+  function photoFirstCss() {
+    var css = "", seen = {};
+    var rows = document.querySelectorAll("div,section");
+    for (var i = 0; i < rows.length; i++) {
+      var row = rows[i], kids = row.children;
+      if (kids.length !== 2) continue;
+      var cs = getComputedStyle(row);
+      if (cs.display !== "flex" || !((cs.flexDirection === "row" && cs.flexWrap === "wrap") || cs.flexDirection === "column")) continue;
+      if (isPhoto(kids[0]) || !isPhoto(kids[1])) continue;
+      var sel = lastPlasmicClass(kids[1]);
+      if (sel && !seen[sel]) { seen[sel] = 1; css += sel + "{order:-1}"; }
+    }
+    return css;
+  }
+
   function build() {
     var skip = {}, rules = [];
     var sheets = document.styleSheets;
@@ -82,6 +104,7 @@
       if (d.length) css += rule.selectorText + rule.selectorText + "{" + d.join(";") + "}";
     });
     css += headerCss();
+    css += photoFirstCss();
     var tag = document.getElementById(ID);
     if (!tag) { tag = document.createElement("style"); tag.id = ID; document.head.appendChild(tag); }
     var full = "@media (max-width:" + BP + "px){" + css + "}";
