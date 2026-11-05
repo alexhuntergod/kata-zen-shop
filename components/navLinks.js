@@ -35,7 +35,7 @@ function productLinkFor(a) {
 }
 
 // 空链接：""、"#"、"/#"，或 Plasmic 换页后变成的 "/当前页#"
-const isEmpty = (h) => h == null || h === "" || /^(\/[^#?]*)?#$/.test(h);
+const isEmpty = (h) => h == null || h === "" || /^[^#]*#$/.test(h);
 const targetOf = (a) => {
   const txt = (a.textContent || "").replace(/\s+/g, " ").trim();
   if (txt === "查看产品") return productLinkFor(a);
