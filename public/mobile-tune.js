@@ -86,7 +86,7 @@
       // 手机上：照片延伸到屏幕两边（抵消外层的左右留白）
       if (window.innerWidth <= BP) {
         var pl = parseFloat(cs.paddingLeft) || 0, pr = parseFloat(cs.paddingRight) || 0;
-        rule += "margin-left:-" + pl + "px;margin-right:-" + pr + "px;max-width:none;flex:1 1 100%;width:auto;min-width:0;align-self:stretch;";
+        rule += "margin-left:-" + pl + "px;margin-right:-" + pr + "px;max-width:none;" + (cs.flexDirection === "column" ? "flex:0 0 auto;" : "flex:1 1 100%;") + "width:auto;min-width:0;align-self:stretch;";
       }
       if (rule) css += sel + "{" + rule + "}";
     }
