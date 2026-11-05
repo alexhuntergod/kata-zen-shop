@@ -12,11 +12,35 @@ export const NAV_LINKS = {
   "认识产品": "/product",
   "了解洗发露": "/product",
   "认识配套": "/bundle",
+  "了解头皮精华水": "/hair-tonic",
 };
+
+// 每个产品页的网址（按产品中文名）。「查看产品」按钮会按所在段落的标题自动连到对应产品页。
+export const PRODUCT_PAGES = {
+  "洗发露": "/product",
+  "洗前头皮精华": "/pre-shampoo",
+  "头皮精华水": "/hair-tonic",
+  "精华油": "/hair-oil",
+  "护发乳": "/hair-emulsion",
+};
+
+function productLinkFor(a) {
+  var el = a;
+  for (var i = 0; i < 6 && el; i++) {
+    el = el.parentElement;
+    var h = el && el.querySelector("h1,h2");
+    if (h) return PRODUCT_PAGES[(h.textContent || "").trim()] || null;
+  }
+  return null;
+}
 
 // 空链接：""、"#"、"/#"，或 Plasmic 换页后变成的 "/当前页#"
 const isEmpty = (h) => h == null || h === "" || /^(\/[^#?]*)?#$/.test(h);
-const targetOf = (a) => NAV_LINKS[(a.textContent || "").replace(/\s+/g, " ").trim()];
+const targetOf = (a) => {
+  const txt = (a.textContent || "").replace(/\s+/g, " ").trim();
+  if (txt === "查看产品") return productLinkFor(a);
+  return NAV_LINKS[txt];
+};
 
 export default function NavLinks() {
   useEffect(() => {
