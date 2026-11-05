@@ -64,8 +64,9 @@
   // 图文并排的一行（桌面版：文字在左、照片在右）→ 手机版照片放在文字上方
   function isPhoto(el) {
     if (!el) return false;
-    if (el.tagName === "IMG" || el.querySelector("img,picture,video")) return true;
     var txt = (el.textContent || "").trim();
+    if (el.tagName === "IMG" || (el.classList && el.classList.contains("__wab_img-wrapper"))) return true;
+    if (el.querySelector("img,picture,video") && txt.length < 40) return true;
     return /^\[/.test(txt) && /照片|图|photo/i.test(txt) && txt.length < 60;
   }
   function photoFirstCss() {
@@ -92,6 +93,40 @@
     return css;
   }
 
+  // 成分页（手机）：产品照完整显示、文字对齐、成分列表一行一个
+  var ingrMemo = {};
+  function ingredientsCss() {
+    var css = "";
+    var rows = document.querySelectorAll("div");
+    for (var i = 0; i < rows.length; i++) {
+      var row = rows[i], kids = row.children;
+      if (kids.length === 2 && getComputedStyle(row).display === "flex" && isPhoto(kids[0]) !== isPhoto(kids[1])) {
+        var photo = isPhoto(kids[0]) ? kids[0] : kids[1], text = photo === kids[0] ? kids[1] : kids[0];
+        var ts = lastPlasmicClass(text); if (ts) css += ts + "{padding-left:0;padding-right:0}";
+        var wraps = photo.classList.contains("__wab_img-wrapper") ? [photo] : photo.querySelectorAll(".__wab_img-wrapper");
+        for (var w = 0; w < wraps.length; w++) {
+          var ws = lastPlasmicClass(wraps[w]); if (!ws) continue;
+          css += ws + "{height:auto;max-height:420px;width:100%;max-width:none;aspect-ratio:auto;margin-left:auto;margin-right:auto;overflow:hidden}";
+          css += ws + " img.__wab_img{object-fit:contain}";
+        }
+        var ps = lastPlasmicClass(photo);
+        if (ps && photo !== wraps[0]) css += ps + "{height:auto;min-height:0;align-items:center;justify-content:center}";
+      }
+      // 换行不整齐的小格子（例如 2 个 + 1 个）→ 一行一个
+      var allBlocks = kids.length >= 3 && !row.querySelector("a") && Array.prototype.every.call(kids, function (c) { return c.tagName === "DIV" && c.children.length >= 2; });
+      if (allBlocks) {
+        var cs = getComputedStyle(row);
+        if (cs.display === "flex" && cs.flexWrap === "wrap") {
+          var tops = {}, n = 0;
+          for (var k = 0; k < kids.length; k++) { var tp = Math.round(kids[k].getBoundingClientRect().top); if (!tops[tp]) { tops[tp] = 1; n++; } }
+          if (n > 1 && n < kids.length) for (var k2 = 0; k2 < kids.length; k2++) { var s2 = lastPlasmicClass(kids[k2]); if (s2) ingrMemo[s2] = 1; }
+        }
+      }
+    }
+    for (var key in ingrMemo) css += key + "{flex:1 1 100%;width:100%}";
+    return css;
+  }
+
   function build() {
     var skip = {}, rules = [];
     var sheets = document.styleSheets;
@@ -114,6 +149,7 @@
     });
     css += headerCss();
     css += photoFirstCss();
+    if (window.innerWidth <= BP && /^\/ingredients\/?$/.test(location.pathname)) css += ingredientsCss();
     var tag = document.getElementById(ID);
     if (!tag) { tag = document.createElement("style"); tag.id = ID; document.head.appendChild(tag); }
     var full = "@media (max-width:" + BP + "px){" + css + "}";
