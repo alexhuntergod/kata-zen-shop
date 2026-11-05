@@ -5,11 +5,11 @@ import Router from "next/router";
 // 以后在 Plasmic 里直接给链接设了页面，就会以 Plasmic 的为准，这里不会覆盖。
 export const NAV_LINKS = {
   "KATA ZEN": "/",
-  "产品": "/product",
+  "产品": "/products",
   "配套": "/bundle",
   "成分": "/ingredients",
   "关于": "/about",
-  "认识产品": "/product",
+  "认识产品": "/products",
   "了解洗发露": "/product",
   "认识配套": "/bundle",
   "了解头皮精华水": "/hair-tonic",
