@@ -21,9 +21,16 @@ function productFor(el) {
   return byName[(document.querySelector("h1")?.textContent || "").trim()] || null;
 }
 
+// 页面最上方的运费横幅（Plasmic 里原本是「全马订单满 RM[金额] 免运费」）
+const BANNER_RE = /^全马订单满.*免运费$/;
+export const BANNER = "西马运费 RM12 · 目前只配送西马（半岛）";
+
 export default function PriceFill() {
   useEffect(() => {
     const apply = () => {
+      document.querySelectorAll("p").forEach((el) => {
+        if (!el.children.length && BANNER_RE.test((el.textContent || "").trim())) el.textContent = BANNER;
+      });
       document.querySelectorAll("p,span,div,h3,h4").forEach((el) => {
         if (el.children.length) return;
         const txt = (el.textContent || "").trim();

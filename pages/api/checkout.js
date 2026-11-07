@@ -22,6 +22,7 @@ export default async function handler(req, res) {
   if (!/^\+?[0-9\s-]{9,15}$/.test(customer.phone)) errors.phone = "手机号码格式不对";
   if (!customer.address) errors.address = "请填写地址";
   if (!/^\d{5}$/.test(customer.postcode)) errors.postcode = "邮区编号是 5 位数字";
+  else if (/^(8[7-9]|9[0-1]|9[3-8])/.test(customer.postcode)) errors.postcode = "目前只配送西马，这是东马的邮区编号";
   if (!customer.city) errors.city = "请填写城市";
   if (!MY_STATES.includes(customer.state)) errors.state = "请选择州属";
   if (Object.keys(errors).length) return res.status(400).json({ error: "资料不完整", fields: errors });

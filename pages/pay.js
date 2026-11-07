@@ -3,7 +3,7 @@ import { useState } from "react";
 import Shell, { C, serif } from "../components/Shell";
 import { useCart } from "../components/cart";
 import { formatRM, PRODUCTS } from "../lib/catalog";
-import { MY_STATES } from "../lib/states";
+import { MY_STATES, SHIP_NOTE } from "../lib/states";
 
 const FIELDS = { name: "", email: "", phone: "", address: "", postcode: "", city: "", state: "槟城 Penang", note: "" };
 
@@ -60,6 +60,7 @@ export default function Pay() {
                   {MY_STATES.map((s) => <option key={s}>{s}</option>)}
                 </select>
                 {errs.state && <Err>{errs.state}</Err>}
+                <span style={{ fontSize: 12, color: C.mute, lineHeight: 1.7 }}>{SHIP_NOTE}</span>
               </label>
             </Grid>
             <Field label="备注（选填）" v={f.note} on={set("note")} />
@@ -88,7 +89,7 @@ export default function Pay() {
             <button type="button" onClick={() => setOpen(true)} style={{ alignSelf: "flex-start", background: "none", border: "none", padding: 0, fontSize: 12, letterSpacing: "0.2em", color: C.mute, borderBottom: `1px solid ${C.line2}`, cursor: "pointer" }}>修改购物袋</button>
             <div style={{ borderTop: `1px solid ${C.line}`, paddingTop: 18, display: "flex", flexDirection: "column", gap: 10, fontSize: 13 }}>
               <Row k="小计" v={formatRM(priced.subtotal)} />
-              <Row k="运费" v={priced.shipping ? formatRM(priced.shipping) : "免运费"} />
+              <Row k="运费（西马）" v={priced.shipping ? formatRM(priced.shipping) : "免运费"} />
             </div>
             <div style={{ borderTop: `1px solid ${C.ink}`, paddingTop: 18, display: "flex", justifyContent: "space-between", alignItems: "baseline" }}>
               <span style={{ fontSize: 14 }}>总额</span>
