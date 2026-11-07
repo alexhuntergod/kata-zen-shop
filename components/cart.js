@@ -6,7 +6,7 @@ const CartCtx = createContext(null);
 // 按钮文字 → 动作（Plasmic 里改了按钮文字的话，在这里同步改）
 export const TEXT_ACTIONS = [
   [/^购物袋(\s*\(\d*\))?$/, "open"],
-  [/^(购买配套|立即购买配套)$/, "bundle"],
+  [/^(购买配套|立即购买配套)$/, "set"], // 看这一页是哪一个配套（完整护理配套 / Basic Duo Set）
   [/^升级配套/, "bundle"],
   [/^加入购物袋/, "page"], // 看这一页的标题是哪个产品
 ];
@@ -83,7 +83,10 @@ export function CartProvider({ children }) {
       if (!action) return;
       e.preventDefault();
       if (action === "open") setOpen(true);
-      else if (action === "page") {
+      else if (action === "set") {
+        const id = productFromPage();
+        add(id && PRODUCTS[id].isSet ? id : "bundle");
+      } else if (action === "page") {
         const id = productFromPage();
         if (id) add(id); else setOpen(true);
       } else add(action);
