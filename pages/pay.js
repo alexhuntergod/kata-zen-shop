@@ -78,7 +78,9 @@ export default function Pay() {
             <H2>订单摘要</H2>
             {priced.lines.map((l) => (
               <div key={l.id} style={{ display: "flex", gap: 16, alignItems: "center" }}>
-                <div style={{ width: 64, height: 80, background: C.card, flex: "0 0 auto" }} />
+                <div style={{ width: 64, height: 80, background: C.card, flex: "0 0 auto", display: "flex", alignItems: "center", justifyContent: "center", padding: 7, boxSizing: "border-box" }}>
+                  {PRODUCTS[l.id].image && <img src={PRODUCTS[l.id].image} alt={l.name} style={{ maxWidth: "100%", maxHeight: "100%", objectFit: "contain" }} />}
+                </div>
                 <div style={{ flex: 1, minWidth: 0 }}>
                   <p style={{ margin: 0, fontSize: 14 }}>{l.name}</p>
                   <p style={{ margin: "4px 0 0", fontSize: 12, color: C.mute }}>{PRODUCTS[l.id].size} · 数量 {l.qty}</p>

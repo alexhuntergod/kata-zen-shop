@@ -165,7 +165,9 @@ export function CartDrawer() {
             </div>
           ) : priced.lines.map((l) => (
             <div key={l.id} style={{ display: "flex", gap: 18, padding: "24px 0", borderBottom: `1px solid ${C.line}` }}>
-              <div style={{ width: 76, height: 96, background: C.card, flex: "0 0 auto" }} />
+              <div style={{ width: 76, height: 96, background: C.card, flex: "0 0 auto", display: "flex", alignItems: "center", justifyContent: "center", padding: 8, boxSizing: "border-box" }}>
+                {PRODUCTS[l.id].image && <img src={PRODUCTS[l.id].image} alt={l.name} style={{ maxWidth: "100%", maxHeight: "100%", objectFit: "contain" }} />}
+              </div>
               <div style={{ flex: 1, display: "flex", flexDirection: "column", gap: 6, minWidth: 0 }}>
                 <p style={{ margin: 0, fontSize: 14 }}>{l.name}</p>
                 <p style={{ margin: 0, fontSize: 11, letterSpacing: "0.2em", color: C.mute }}>{l.nameEn.toUpperCase()}</p>
