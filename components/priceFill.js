@@ -25,11 +25,31 @@ function productFor(el) {
 const BANNER_RE = /^全马订单满.*免运费$/;
 export const BANNER = "西马运费 RM12 · 目前只配送西马（半岛）";
 
+// 完整护理配套的价钱占位：Plasmic 里写着这些字的地方，会按 lib/catalog.js 自动算好
+const SET = PRODUCTS.bundle;
+const SET_SINGLES = (SET.contains || []).reduce((s, id) => s + PRODUCTS[id].price, 0);
+const CHEAPEST = Math.min(...(SET.contains || []).map((id) => PRODUCTS[id].price));
+const SET_FILL = [
+  [/RM\s*\[配套价\]/g, show(SET.price)],
+  [/RM\s*\[差额\]/g, show(SET_SINGLES - SET.price)],
+  [/RM\s*\[单买合计\]/g, show(SET_SINGLES)],
+  [/RM\s*\[单买价\]/g, show(CHEAPEST)],
+];
+
 export default function PriceFill() {
   useEffect(() => {
     const apply = () => {
       document.querySelectorAll("p").forEach((el) => {
         if (!el.children.length && BANNER_RE.test((el.textContent || "").trim())) el.textContent = BANNER;
+      });
+      document.querySelectorAll("p,span,div,a,h2,h3,h4").forEach((el) => {
+        if (el.children.length) return;
+        const t0 = el.textContent || "";
+        if (t0.indexOf("[") >= 0 && /\[(配套价|差额|单买合计|单买价)\]/.test(t0)) {
+          let t = t0;
+          SET_FILL.forEach(([re, v]) => { t = t.replace(re, v); });
+          if (t !== t0) el.textContent = t;
+        }
       });
       document.querySelectorAll("p,span,div,h3,h4").forEach((el) => {
         if (el.children.length) return;

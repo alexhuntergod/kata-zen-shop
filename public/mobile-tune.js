@@ -49,13 +49,20 @@
 
   function headerCss() {
     // 页首：第一行置中 KATA ZEN，第二行左边菜单、右边 搜索 / 购物袋
-    var logo = Array.prototype.find.call(document.querySelectorAll("a"), function (a) { return (a.textContent || "").trim() === "KATA ZEN"; });
+    // 找页首：左边菜单（「产品」所在的那一组）→ 中间的标志（文字 KATA ZEN 或标志图片）→ 右边 搜索 / 购物袋
+    var as = document.querySelectorAll("a"), logo = null, i;
+    for (i = 0; i < as.length && !logo; i++) {
+      if ((as[i].textContent || "").trim() !== "产品" || as[i].closest("[role=dialog]")) continue;
+      var grp = as[i].parentElement, nx = grp && grp.nextElementSibling;
+      if (nx && nx.nextElementSibling && grp.parentElement && grp.parentElement.children.length === 3) logo = nx;
+    }
+    if (!logo) logo = Array.prototype.find.call(as, function (a) { return (a.textContent || "").trim() === "KATA ZEN"; });
     if (!logo || !logo.parentElement) return "";
     var row = logo.parentElement, nav = logo.previousElementSibling, right = logo.nextElementSibling;
     var sr = lastPlasmicClass(row), sl = lastPlasmicClass(logo), sn = lastPlasmicClass(nav), sg = lastPlasmicClass(right);
     var css = "";
     if (sr) css += sr + "{justify-content:space-between;row-gap:18px;padding:22px 20px 0;height:auto;min-height:0}";
-    if (sl) css += sl + "{order:-1;flex:1 1 100%;text-align:center;font-size:19px;letter-spacing:0.42em;height:auto}";
+    if (sl) css += sl + "{order:-1;flex:1 1 100%;text-align:center;font-size:19px;letter-spacing:0.42em;height:auto;display:flex;justify-content:center;width:auto}" + sl + " img{height:34px;width:auto;max-width:none}";
     if (sn) css += sn + "{flex:0 1 auto;gap:18px;font-size:12px;letter-spacing:0.12em}";
     if (sg) css += sg + "{flex:0 0 auto;gap:16px;font-size:12px;letter-spacing:0.12em}";
     return css;
