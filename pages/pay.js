@@ -22,7 +22,7 @@ export default function Pay() {
       const r = await fetch("/api/checkout", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ items, customer: f }) });
       const j = await r.json();
       if (!r.ok) { setErrs(j.fields || {}); setMsg(j.error || "出了点问题，请再试一次。"); setBusy(false); return; }
-      window.location.href = j.url; // 转去 senangPay 付款
+      window.location.href = j.url; // 转去 DOKU（senangPay）付款
     } catch { setMsg("网络有问题，请再试一次。"); setBusy(false); }
   }
 
@@ -66,7 +66,7 @@ export default function Pay() {
             <Field label="备注（选填）" v={f.note} on={set("note")} />
             <H2 style={{ marginTop: 20 }}>3 · 付款</H2>
             <p style={{ margin: 0, fontSize: 13, lineHeight: 2.1, color: C.mute }}>
-              按下付款后会转去 senangPay 的安全付款页面，可以选择 FPX 网上银行、信用卡 / 借记卡或电子钱包。
+              按下付款后会转去 senangPay-DOKU 的安全付款页面，可以选择 FPX 网上银行、信用卡 / 借记卡或电子钱包（Touch 'n Go、GrabPay、ShopeePay）。
             </p>
             {msg && <p role="alert" style={{ margin: 0, fontSize: 13, color: "#9A4A3A" }}>{msg}</p>}
             <button type="submit" disabled={busy} style={{ height: 56, background: C.ink, color: C.bg, border: "none", fontSize: 13, letterSpacing: "0.3em", cursor: busy ? "wait" : "pointer", opacity: busy ? 0.7 : 1 }}>
