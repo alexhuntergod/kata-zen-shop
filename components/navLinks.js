@@ -10,14 +10,14 @@ export const NAV_LINKS = {
   "成分": "/ingredients",
   "关于": "/about",
   "认识产品": "/products",
-  "了解洗发露": "/product",
+  "了解洗发露": "/hairshampoo",
   "认识配套": "/bundle",
   "了解头皮精华水": "/hair-tonic",
 };
 
 // 每个产品页的网址（按产品中文名）。「查看产品」按钮会按所在段落的标题自动连到对应产品页。
 export const PRODUCT_PAGES = {
-  "洗发露": "/product",
+  "洗发露": "/hairshampoo",
   "洗前头皮精华": "/pre-shampoo",
   "头皮精华水": "/hair-tonic",
   "精华油": "/hair-oil",
