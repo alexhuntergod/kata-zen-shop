@@ -1,7 +1,7 @@
 import Head from "next/head";
 import { listOrders, storageKind } from "../../lib/orders";
 import { formatRM } from "../../lib/catalog";
-import { getConfig } from "../../lib/senangpay";
+import { getConfig } from "../../lib/doku";
 
 export async function getServerSideProps() {
   const orders = await listOrders(200);
@@ -16,7 +16,7 @@ export default function Orders({ orders, storageKind, mode }) {
     <div style={{ fontFamily: "'Noto Serif SC', serif", color: "#34302B", padding: "40px clamp(16px,4vw,48px)", background: "#F6F2EB", minHeight: "100vh" }}>
       <Head><title>订单 · Kata Zen</title><meta name="robots" content="noindex" /></Head>
       <h1 style={{ fontFamily: "'Noto Serif SC', serif", fontWeight: 300, letterSpacing: "0.14em", margin: 0 }}>订单</h1>
-      <p style={{ fontSize: 12, color: "#6A645B" }}>senangPay：{mode === "live" ? "正式" : "测试 sandbox"} · 存储：{storageKind} · 共 {orders.length} 笔</p>
+      <p style={{ fontSize: 12, color: "#6A645B" }}>DOKU：{mode === "live" ? "正式" : "测试 sandbox"} · 存储：{storageKind} · 共 {orders.length} 笔</p>
       <div style={{ overflowX: "auto" }}>
         <table style={{ borderCollapse: "collapse", width: "100%", fontSize: 13, minWidth: 900 }}>
           <thead><tr>{["时间", "订单编号", "状态", "金额", "产品", "客户", "地址", "备注"].map((h) => <th key={h} style={th}>{h}</th>)}</tr></thead>
@@ -24,7 +24,7 @@ export default function Orders({ orders, storageKind, mode }) {
             {orders.map((o) => (
               <tr key={o.orderId}>
                 <td style={td}>{new Date(o.createdAt).toLocaleString("zh-MY", { timeZone: "Asia/Kuala_Lumpur" })}</td>
-                <td style={td}>{o.orderId}<br /><span style={{ color: "#8C857A" }}>{o.transactionId}</span></td>
+                <td style={td}>{o.orderId}<br /><span style={{ color: "#8C857A" }}>{o.transactionId || o.paymentChannel}</span></td>
                 <td style={{ ...td, color: COLOR[o.status] }}>{LABEL[o.status] || o.status}</td>
                 <td style={td}>RM {o.amount}</td>
                 <td style={td}>{(o.lines || []).map((l) => <div key={l.id}>{l.name} × {l.qty}</div>)}</td>
