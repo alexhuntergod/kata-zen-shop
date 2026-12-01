@@ -2,15 +2,24 @@
 import { useCart, btnReset } from "./cart";
 export const C = { bg: "#F6F2EB", ink: "#34302B", mute: "#6A645B", line: "#E6DED2", line2: "#A99E8E", panel: "#F1ECE4", card: "#ECE5DA" };
 export const serif = "'Noto Serif SC', serif";
+const LOGO = "https://img.plasmic.app/img-optimizer/v1/img?src=https%3A%2F%2Fimg.plasmic.app%2Fimg-optimizer%2Fv1%2Fimg%2Fa113e8c8f34c91589815c41b61c66c60.png&w=400&q=80";
 
 export default function Shell({ children }) {
   const { count, setOpen } = useCart();
   return (
     <div style={{ minHeight: "100vh", background: C.bg, color: C.ink, fontFamily: "'Noto Serif SC', serif", fontWeight: 300, letterSpacing: "0.04em", display: "flex", flexDirection: "column" }}>
-      <header style={{ padding: "28px clamp(20px,5vw,56px)", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 16 }}>
-        <a href="/" style={{ fontSize: 13, letterSpacing: "0.18em", color: C.ink, textDecoration: "none" }}><span style={{ whiteSpace: "nowrap" }}>← 返回</span></a>
-        <a href="/" style={{ fontFamily: serif, fontSize: "clamp(16px, 4.2vw, 22px)", letterSpacing: "clamp(0.24em, 1.2vw, 0.56em)", color: C.ink, textDecoration: "none", whiteSpace: "nowrap" }}>KATA ZEN</a>
-        <button onClick={() => setOpen(true)} style={btnReset({ fontSize: 13, letterSpacing: "0.18em", whiteSpace: "nowrap" })}>购物袋 ({count})</button>
+      {/* 页首（方案 B）：深色公告栏；标志在左、导航居中、购物袋在右 */}
+      <p style={{ margin: 0, padding: "12px 20px", textAlign: "center", fontSize: 12, letterSpacing: "0.24em", lineHeight: 1.7, color: C.bg, background: C.ink }}>西马运费 RM12 · 目前只配送西马（半岛）</p>
+      <header className="kz-shell-h" style={{ width: "100%", maxWidth: 1360, margin: "0 auto", padding: "22px clamp(20px,4vw,48px)", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 32 }}>
+        <a href="/" style={{ display: "block", lineHeight: 0, flex: "1 1 auto", order: 1 }} aria-label="Kata Zen 首页"><img src={LOGO} alt="Kata Zen" style={{ height: 45, width: "auto" }} /></a>
+        <nav className="kz-shell-nav" style={{ order: 2, flex: "1 1 auto", display: "flex", justifyContent: "center", gap: 32, fontSize: 14, letterSpacing: "0.2em" }}>
+          <a href="/products" style={{ color: C.ink, textDecoration: "none" }}>产品</a>
+          <a href="/ingredients" style={{ color: C.ink, textDecoration: "none" }}>成分</a>
+          <a href="/about" style={{ color: C.ink, textDecoration: "none" }}>关于</a>
+        </nav>
+        <div style={{ order: 3, flex: "1 1 auto", display: "flex", justifyContent: "flex-end" }}>
+          <button onClick={() => setOpen(true)} style={btnReset({ fontSize: 14, letterSpacing: "0.16em", whiteSpace: "nowrap" })}>购物袋 ({count})</button>
+        </div>
       </header>
       <main style={{ flex: 1 }}>{children}</main>
       <footer style={{ borderTop: `1px solid ${C.line}`, marginTop: 120, padding: "64px 24px 48px", textAlign: "center" }}>
