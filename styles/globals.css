@@ -1,3 +1,55 @@
 *, *::before, *::after { box-sizing: border-box; }
 html, body { margin: 0; background: #F6F2EB; color: #34302B; -webkit-font-smoothing: antialiased; }
 input, select, textarea, button { font-family: inherit; }
+
+/* ===== 页首（方案 B）：深色公告栏；标志在左、导航居中、购物袋在右 =====
+   所有 Plasmic 页面的页首结构一样（第一个是公告 <p>，第二个是页首 <div>：导航 / 标志 / 购物袋），
+   所以这里一次套用到全部页面。删掉这一段就会恢复旧版页首。 */
+.plasmic_page_wrapper > div > div > p:first-child {
+  background: #34302B !important; color: #F6F2EB !important;
+  margin: 0 !important; padding: 12px 20px !important; height: auto !important;
+  font-size: 12px !important; letter-spacing: .24em !important; line-height: 1.7 !important; text-align: center !important;
+}
+.plasmic_page_wrapper > div > div > p:first-child + div {
+  display: flex !important; flex-direction: row !important; flex-wrap: nowrap !important;
+  align-items: center !important; justify-content: space-between !important; gap: 32px !important;
+  width: 100% !important; max-width: 1360px !important; margin: 0 auto !important; height: auto !important;
+  padding: 22px clamp(20px, 4vw, 48px) !important;
+}
+/* 标志：最左 */
+.plasmic_page_wrapper > div > div > p:first-child + div > :nth-child(2) {
+  order: 1 !important; flex: 0 0 auto !important; width: auto !important; margin: 0 !important; justify-content: flex-start !important;
+}
+.plasmic_page_wrapper > div > div > p:first-child + div > :nth-child(2) > * { margin: 0 !important; }
+/* 导航：中间 */
+.plasmic_page_wrapper > div > div > p:first-child + div > :nth-child(1) {
+  order: 2 !important; flex: 1 1 auto !important; width: auto !important; margin: 0 !important;
+  justify-content: center !important; gap: 32px !important;
+}
+.plasmic_page_wrapper > div > div > p:first-child + div > :nth-child(1) a {
+  font-size: 14px !important; letter-spacing: .2em !important; color: #34302B !important; text-decoration: none !important;
+}
+/* 购物袋：最右 */
+.plasmic_page_wrapper > div > div > p:first-child + div > :nth-child(3) {
+  order: 3 !important; flex: 0 0 auto !important; width: auto !important; margin: 0 !important; justify-content: flex-end !important;
+}
+.plasmic_page_wrapper > div > div > p:first-child + div > :nth-child(3) a {
+  font-size: 14px !important; letter-spacing: .16em !important; white-space: nowrap !important; color: #34302B !important; text-decoration: none !important;
+}
+/* 手机：第一行标志 + 购物袋，第二行导航 */
+@media (max-width: 700px) {
+  .plasmic_page_wrapper > div > div > p:first-child { font-size: 11px !important; letter-spacing: .16em !important; padding: 10px 16px !important; }
+  .plasmic_page_wrapper > div > div > p:first-child + div { flex-wrap: wrap !important; row-gap: 14px !important; column-gap: 16px !important; padding: 18px 20px 14px !important; }
+  .plasmic_page_wrapper > div > div > p:first-child + div > :nth-child(2) { flex: 1 1 auto !important; }
+  .plasmic_page_wrapper > div > div > p:first-child + div > :nth-child(1) {
+    order: 4 !important; flex: 1 1 100% !important; gap: 30px !important;
+    padding-top: 14px !important; border-top: 1px solid #E6DED2 !important;
+  }
+  .plasmic_page_wrapper > div > div > p:first-child + div > :nth-child(1) a { font-size: 13px !important; }
+}
+
+/* 结账页 / 付款结果页的页首（components/Shell.js）手机版 */
+@media (max-width: 700px) {
+  .kz-shell-h { flex-wrap: wrap !important; row-gap: 14px !important; column-gap: 16px !important; padding: 18px 20px 14px !important; }
+  .kz-shell-nav { order: 4 !important; flex: 1 1 100% !important; gap: 30px !important; padding-top: 14px; border-top: 1px solid #E6DED2; font-size: 13px !important; }
+}
