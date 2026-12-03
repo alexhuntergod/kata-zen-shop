@@ -109,6 +109,7 @@
       var row = rows[i], kids = row.children;
       if (kids.length === 2 && getComputedStyle(row).display === "flex" && isPhoto(kids[0]) !== isPhoto(kids[1])) {
         var photo = isPhoto(kids[0]) ? kids[0] : kids[1], text = photo === kids[0] ? kids[1] : kids[0];
+        if (photo.matches('a[href="/"]') || photo.querySelector('a[href="/"]')) continue; // 跳过页首 logo
         var ts = lastPlasmicClass(text); if (ts) css += ts + "{padding-left:0;padding-right:0}";
         var wraps = photo.classList.contains("__wab_img-wrapper") ? [photo] : photo.querySelectorAll(".__wab_img-wrapper");
         for (var w = 0; w < wraps.length; w++) {
