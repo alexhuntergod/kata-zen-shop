@@ -17,8 +17,8 @@ input, select, textarea, button { font-family: inherit; }
   .ρdZne0 p, .ρtIqGd p, .ρjbrWp p, .ρdZne0 div:not(:has(*)), .ρtIqGd div:not(:has(*)), .ρjbrWp div:not(:has(*)) { text-align: justify; text-justify: inter-character; }
 }
 
-/* 成分页（/ingredients）手机版：五个产品分页标签一行显示完，不用左右滑 */
+/* 成分页（/ingredients）手机版：五个产品分页标签在手机上换行置中，不用左右滑 */
 @media (max-width: 640px) {
-  .kz-tabs { justify-content: space-between !important; gap: 0 !important; }
-  .kz-tab { font-size: 13px !important; padding: 12px 2px !important; letter-spacing: 0.02em !important; flex: 0 0 auto !important; }
+  .kz-tabs { flex-wrap: wrap !important; justify-content: center !important; gap: 0 16px !important; overflow: visible !important; }
+  .kz-tab { font-size: 13px !important; padding: 10px 2px !important; letter-spacing: 0.04em !important; flex: 0 0 auto !important; }
 }
