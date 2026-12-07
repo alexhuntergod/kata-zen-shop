@@ -9,7 +9,7 @@ export default function Shell({ children }) {
   return (
     <div style={{ minHeight: "100vh", background: C.bg, color: C.ink, fontFamily: "'Noto Serif SC', serif", fontWeight: 300, letterSpacing: "0.04em", display: "flex", flexDirection: "column" }}>
       {/* 页首（方案 B）：深色公告栏；标志在左、导航居中、购物袋在右 */}
-      <p style={{ margin: 0, padding: "12px 20px", textAlign: "center", fontSize: 12, letterSpacing: "0.24em", lineHeight: 1.7, color: C.bg, background: C.ink }}>西马运费 RM12 · 目前只配送西马（半岛）</p>
+      <p style={{ margin: 0, padding: "12px 20px", textAlign: "center", fontSize: 12, letterSpacing: "0.24em", lineHeight: 1.7, color: C.bg, background: C.ink }}>西马运费 <s style={{ opacity: 0.65 }}>RM12</s> 免运费 · 目前只配送西马（半岛）</p>
       <header className="kz-shell-h" style={{ width: "100%", maxWidth: 1360, margin: "0 auto", padding: "22px clamp(20px,4vw,48px)", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 32 }}>
         <a href="/" style={{ display: "block", lineHeight: 0, flex: "1 1 auto", order: 1 }} aria-label="Kata Zen 首页"><img src={LOGO} alt="Kata Zen" style={{ height: 45, width: "auto" }} /></a>
         <nav className="kz-shell-nav" style={{ order: 2, flex: "1 1 auto", display: "flex", justifyContent: "center", gap: 32, fontSize: 14, letterSpacing: "0.2em" }}>
