@@ -91,7 +91,7 @@ export default function Pay() {
             <button type="button" onClick={() => setOpen(true)} style={{ alignSelf: "flex-start", background: "none", border: "none", padding: 0, fontSize: 12, letterSpacing: "0.2em", color: C.mute, borderBottom: `1px solid ${C.line2}`, cursor: "pointer" }}>修改购物袋</button>
             <div style={{ borderTop: `1px solid ${C.line}`, paddingTop: 18, display: "flex", flexDirection: "column", gap: 10, fontSize: 13 }}>
               <Row k="小计" v={formatRM(priced.subtotal)} />
-              <Row k="运费（西马）" v={priced.shipping ? formatRM(priced.shipping) : "免运费"} />
+              <Row k="运费（西马）" v={priced.shipping ? formatRM(priced.shipping) : <><s style={{ opacity: 0.6, marginRight: 8 }}>RM 12.00</s>免运费</>} />
             </div>
             <div style={{ borderTop: `1px solid ${C.ink}`, paddingTop: 18, display: "flex", justifyContent: "space-between", alignItems: "baseline" }}>
               <span style={{ fontSize: 14 }}>总额</span>
