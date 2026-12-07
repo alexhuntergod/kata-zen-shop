@@ -5,7 +5,7 @@ import { useEffect } from "react";
 // 还没放照片的格子（例如 [使用情境]）不会有反应。
 
 // 只在产品页和配套页启用
-const PAGES = ["/product", "/pre-shampoo", "/hair-tonic", "/hair-oil", "/hair-emulsion", "/bundle", "/basic-duo", "/triple-preshampoo"];
+const PAGES = ["/product", "/pre-shampoo", "/hair-tonic", "/hair-oil", "/hair-emulsion", "/bundle", "/basic-duo", "/triple-preshampoo", "/protection-set"];
 const onGalleryPage = () => PAGES.includes(window.location.pathname.replace(/\/$/, "") || "/");
 
 function imgIn(el) {
