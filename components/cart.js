@@ -15,6 +15,10 @@ function matchText(txt) {
   return null;
 }
 function productFromPage() {
+  // 先看网址：配套页（/bundle、/basic-duo、/triple-preshampoo）在 lib/catalog.js 的 path 里设定
+  const path = window.location.pathname.replace(/\/$/, "");
+  const byPath = Object.values(PRODUCTS).find((p) => p.path && p.path === path);
+  if (byPath) return byPath.id;
   const h = (document.querySelector("h1")?.textContent || "").trim();
   const hit = Object.values(PRODUCTS).find((p) => h.includes(p.name) || h.toLowerCase().includes(p.nameEn.toLowerCase()));
   return hit ? hit.id : null;
