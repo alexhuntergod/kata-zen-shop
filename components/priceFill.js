@@ -23,7 +23,9 @@ function productFor(el) {
 
 // 页面最上方的运费横幅（Plasmic 里原本是「全马订单满 RM[金额] 免运费」）
 const BANNER_RE = /^全马订单满.*免运费$/;
-export const BANNER = "西马运费 RM12 · 目前只配送西马（半岛）";
+export const BANNER = "西马运费 RM12 免运费 · 目前只配送西马（半岛）";
+// 横幅实际显示的版本：RM12 加删除线，表示现在免运费
+const BANNER_HTML = '西马运费 <s style="opacity:.65">RM12</s> 免运费 · 目前只配送西马（半岛）';
 
 // 完整护理配套的价钱占位：Plasmic 里写着这些字的地方，会按 lib/catalog.js 自动算好
 const SET = PRODUCTS.bundle;
@@ -40,7 +42,7 @@ export default function PriceFill() {
   useEffect(() => {
     const apply = () => {
       document.querySelectorAll("p").forEach((el) => {
-        if (!el.children.length && BANNER_RE.test((el.textContent || "").trim())) el.textContent = BANNER;
+        if (!el.children.length && BANNER_RE.test((el.textContent || "").trim())) el.innerHTML = BANNER_HTML;
       });
       document.querySelectorAll("p,span,div,a,h2,h3,h4").forEach((el) => {
         if (el.children.length) return;
