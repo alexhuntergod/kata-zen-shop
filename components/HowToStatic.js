@@ -9,7 +9,7 @@ export default function HowToStatic() {
       raf = 0;
       const root = document.querySelector(".plasmic_page_wrapper > div > div");
       if (!root) return;
-      const h = Array.from(root.querySelectorAll("h1,h2,h3,p")).find((e) => (e.textContent || "").trim() === "使用顺序");
+      const h = Array.from(root.querySelectorAll("h1,h2,h3,p")).find((e) => /^(HOW TO USE|.*使用顺序)$/.test((e.textContent || "").trim()));
       if (!h) return;
       let s = h;
       while (s.parentElement && s.parentElement !== root) s = s.parentElement;
