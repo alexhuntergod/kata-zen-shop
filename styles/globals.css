@@ -22,3 +22,21 @@ input, select, textarea, button { font-family: inherit; }
   .kz-tabs { flex-wrap: wrap !important; justify-content: center !important; gap: 0 16px !important; overflow: visible !important; }
   .kz-tab { font-size: 13px !important; padding: 10px 2px !important; letter-spacing: 0.04em !important; flex: 0 0 auto !important; }
 }
+
+/* 手机版修正（2026-12）：产品页配套卡片、配套页主图、首页 logo、页尾不被 WhatsApp 按钮挡住 */
+@media (max-width: 640px) {
+  /* /products：四个配套在手机上一张一张往下排（之前「发丝防护配套」被隐藏、完整护理配套太宽） */
+  .ρv5Q3H, .ρgY48L { flex-direction: column !important; flex-wrap: nowrap !important; row-gap: 10vw !important; padding: 8px !important; }
+  .ρztpzi, .ρ_43Iem, .ρ_73WsH, .ρ_9S02E { display: flex !important; flex: 0 0 auto !important; width: 100% !important; max-width: 100% !important; min-width: 0 !important; }
+  .ρztpzi > :first-child, .ρ_43Iem > :first-child { width: 100% !important; max-width: 100% !important; height: 240px !important; min-width: 0 !important; }
+  .ρlnekx { display: none !important; }
+  /* /basic-duo、/triple-preshampoo、/protection-set：主图高度和 /bundle 一样，不再盖住运费横幅和面包屑 */
+  .ρ_1Axdj, .ρrirUl, .ρ_2E33R { height: 238px !important; }
+  /* 首页「为什么选择」下面的 kata logo：完整显示、置中，不裁切 */
+  .ρt5LEd { height: auto !important; align-self: center !important; margin-left: auto !important; margin-right: auto !important; }
+  .ρt5LEd img { object-fit: contain !important; }
+  /* 套装页标题 Pre-Shampoo × 3 不断行 */
+  .ρ_8D0Vu { width: 100% !important; max-width: 100% !important; font-size: 24px !important; }
+  /* 页尾底部留空，地址不被右下角 WhatsApp 按钮挡住 */
+  footer.kzf { padding-bottom: 84px !important; }
+}
