@@ -38,8 +38,46 @@ const SET_FILL = [
   [/RM\s*\[单买价\]/g, show(CHEAPEST)],
 ];
 
+// 原价 + 省多少：网页上只要写着现价（例如「RM 138」），就自动在旁边加上划线原价和「省 RMxx」。
+// 每个现价只对应一种原价（RM 138 → 原价 168），所以不用猜是哪个产品。
+// 只加 data 属性 + CSS，不改文字，React 不会和它打架（不会闪）。
+const WAS_BY_PRICE = {};
+Object.values(PRODUCTS).forEach((p) => {
+  if (p.was && p.was > p.price) WAS_BY_PRICE[p.price] = p.was;
+});
+const PRICE_ONLY = /^RM\s*(\d+)$/;
+// 配套页本身已经有「单买合计 / 省下」的设计，那里不再加
+const SET_PAGES = ["/bundle", "/basic-duo", "/triple-preshampoo", "/protection-set"];
+const DECO_CSS = `
+[data-kz-was]::after{content:attr(data-kz-was);text-decoration:line-through;opacity:.5;font-size:max(11px,.7em);margin-left:.45em;font-weight:400;letter-spacing:0}
+[data-kz-save]::before{content:attr(data-kz-save);display:block;font-size:max(10px,.5em);letter-spacing:.12em;color:#a4503c;margin-bottom:.3em;font-weight:500;line-height:1.2}
+`;
+
+function decorate() {
+  if (SET_PAGES.some((p) => location.pathname.replace(/\/$/, "") === p)) return;
+  document.querySelectorAll("p,span,div,h3,h4").forEach((el) => {
+    if (el.children.length || el.closest("[data-kz-nodeco]")) return;
+    const m = PRICE_ONLY.exec((el.textContent || "").trim());
+    const sen = m ? Number(m[1]) * 100 : 0;
+    const was = WAS_BY_PRICE[sen];
+    if (!was) {
+      if (el.dataset.kzWas) { delete el.dataset.kzWas; delete el.dataset.kzSave; }
+      return;
+    }
+    const w = show(was), s = "省 " + show(was - sen);
+    if (el.dataset.kzWas !== w) el.dataset.kzWas = w;
+    if (el.dataset.kzSave !== s) el.dataset.kzSave = s;
+  });
+}
+
 export default function PriceFill() {
   useEffect(() => {
+    if (!document.getElementById("kz-price-deco")) {
+      const st = document.createElement("style");
+      st.id = "kz-price-deco";
+      st.textContent = DECO_CSS;
+      document.head.appendChild(st);
+    }
     const apply = () => {
       document.querySelectorAll("p").forEach((el) => {
         if (!el.children.length && BANNER_RE.test((el.textContent || "").trim())) el.innerHTML = BANNER_HTML;
@@ -63,6 +101,7 @@ export default function PriceFill() {
         if (txt !== want) el.textContent = want;
         el.dataset.kzPrice = p.id;
       });
+      decorate();
     };
     apply();
     const mo = new MutationObserver(apply);
