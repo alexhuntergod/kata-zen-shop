@@ -40,3 +40,6 @@ input, select, textarea, button { font-family: inherit; }
   /* 页尾底部留空，地址不被右下角 WhatsApp 按钮挡住 */
   footer.kzf { padding-bottom: 84px !important; }
 }
+
+/* 页脚公司名称（components/FooterStoreName.js） */
+footer.kzf .kzf-store-name { display: block; font-size: 15px; font-weight: 500; color: #34302B; letter-spacing: 0.06em; line-height: 1.8; }
