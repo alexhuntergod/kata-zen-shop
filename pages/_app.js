@@ -4,6 +4,7 @@ import PriceFill from "../components/priceFill";
 import WhatsAppButton from "../components/WhatsAppButton";
 import HowToStatic from "../components/HowToStatic";
 import FooterStoreName from "../components/FooterStoreName";
+import ScrollTopOnNav from "../components/ScrollTopOnNav";
 import "../styles/globals.css";
 
 export default function App({ Component, pageProps }) {
@@ -15,6 +16,7 @@ export default function App({ Component, pageProps }) {
       <PriceFill />
       <WhatsAppButton /><HowToStatic />
       <FooterStoreName />
+      <ScrollTopOnNav />
     </CartProvider>
   );
 }
