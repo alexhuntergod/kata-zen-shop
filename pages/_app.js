@@ -5,11 +5,13 @@ import WhatsAppButton from "../components/WhatsAppButton";
 import HowToStatic from "../components/HowToStatic";
 import FooterStoreName from "../components/FooterStoreName";
 import ScrollTopOnNav from "../components/ScrollTopOnNav";
+import Seo from "../components/Seo";
 import "../styles/globals.css";
 
 export default function App({ Component, pageProps }) {
   return (
     <CartProvider>
+      <Seo />
       <Component {...pageProps} />
       <CartDrawer />
       <NavLinks />
