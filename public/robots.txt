@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /api/
+Disallow: /pay
+Disallow: /payment/
+Disallow: /plasmic-host
+
+Sitemap: https://katazenhq.com/sitemap.xml
