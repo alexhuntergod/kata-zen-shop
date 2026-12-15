@@ -107,7 +107,7 @@ const ORG = {
   name: BRAND,
   legalName: "YKL Multi Sdn Bhd",
   url: SITE,
-  logo: abs(DEFAULT_IMAGE),
+  logo: abs("/icon-512.png"),
   address: {
     "@type": "PostalAddress",
     streetAddress: "No. 8, Lorong Inang 1, Taman Bunga Raya, Jalan Baru",
