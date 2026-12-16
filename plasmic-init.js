@@ -1,5 +1,6 @@
 import { initPlasmicLoader } from "@plasmicapp/loader-nextjs";
 import { AddToCartButton, CartButton } from "./components/cart";
+import { LangSwitch } from "./components/LangSwitch";
 
 export const plasmicConfigured = Boolean(process.env.NEXT_PUBLIC_PLASMIC_PROJECT_ID && process.env.NEXT_PUBLIC_PLASMIC_PROJECT_TOKEN);
 
@@ -30,4 +31,15 @@ PLASMIC.registerComponent(CartButton, {
   displayName: "购物袋按钮（含数量）",
   props: { label: { type: "string", defaultValue: "购物袋" } },
   importPath: "./components/cart",
+});
+
+PLASMIC.registerComponent(LangSwitch, {
+  name: "LangSwitch",
+  displayName: "语言切换（中文 / EN）",
+  props: {
+    color: { type: "color", defaultValue: "#34302B", displayName: "选中颜色" },
+    muted: { type: "color", defaultValue: "#8A8378", displayName: "未选颜色" },
+    fontSize: { type: "number", defaultValue: 12, displayName: "字号" },
+  },
+  importPath: "./components/LangSwitch",
 });
