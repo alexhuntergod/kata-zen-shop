@@ -2,6 +2,7 @@ import { priceCart } from "../../lib/catalog";
 import { getConfig, createCheckout, newOrderId } from "../../lib/doku";
 import { saveOrder, updateOrder } from "../../lib/orders";
 import { MY_STATES } from "../../lib/states";
+import { POLICY_VERSION } from "../../lib/policies";
 
 const s = (v, max = 200) => String(v ?? "").trim().slice(0, max);
 
@@ -32,6 +33,8 @@ export default async function handler(req, res) {
   else if (/^(8[7-9]|9[0-1]|9[3-8])/.test(customer.postcode)) errors.postcode = "目前只配送西马，这是东马的邮区编号";
   if (!customer.city) errors.city = "请填写城市";
   if (!MY_STATES.includes(customer.state)) errors.state = "请选择州属";
+  const agree = body.agree || {};
+  if (agree.terms !== true || agree.privacy !== true) errors.agree = "请先勾选同意以下条款与政策，才能继续付款。";
   if (Object.keys(errors).length) return res.status(400).json({ error: "资料不完整", fields: errors });
 
   const priced = priceCart(body.items); // 只用服务器的价目表
@@ -45,6 +48,7 @@ export default async function handler(req, res) {
   await saveOrder({
     orderId, status: "awaiting_payment", createdAt: Date.now(), amount, detail,
     lines: priced.lines, subtotal: priced.subtotal, shipping: priced.shipping, customer, mode: cfg.mode, gateway: "doku",
+    consent: { terms: true, refund: true, shipping: true, privacy: true, version: POLICY_VERSION, at: Date.now() },
   });
 
   // 运费要加进 DOKU 的明细，让明细加总 = 订单金额
