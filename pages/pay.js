@@ -4,6 +4,7 @@ import Shell, { C, serif } from "../components/Shell";
 import { useCart } from "../components/cart";
 import { formatRM, PRODUCTS } from "../lib/catalog";
 import { MY_STATES, SHIP_NOTE } from "../lib/states";
+import { POLICIES } from "../lib/policies";
 
 const FIELDS = { name: "", email: "", phone: "", address: "", postcode: "", city: "", state: "槟城 Penang", note: "" };
 
@@ -13,13 +14,20 @@ export default function Pay() {
   const [errs, setErrs] = useState({});
   const [msg, setMsg] = useState("");
   const [busy, setBusy] = useState(false);
+  const [agree, setAgree] = useState({ terms: false, privacy: false });
+  const tick = (k) => (e) => { setAgree({ ...agree, [k]: e.target.checked }); if (errs.agree) setErrs({ ...errs, agree: undefined }); if (msg) setMsg(""); };
   const set = (k) => (e) => { setF({ ...f, [k]: e.target.value }); if (errs[k]) setErrs({ ...errs, [k]: undefined }); if (msg) setMsg(""); };
 
   async function submit(e) {
     e.preventDefault();
+    if (!agree.terms || !agree.privacy) {
+      setErrs({ ...errs, agree: "请先勾选同意以下条款与政策，才能继续付款。" });
+      setMsg("请先勾选同意条款与政策。");
+      return;
+    }
     setBusy(true); setMsg(""); setErrs({});
     try {
-      const r = await fetch("/api/checkout", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ items, customer: f }) });
+      const r = await fetch("/api/checkout", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ items, customer: f, agree }) });
       const j = await r.json();
       if (!r.ok) { setErrs(j.fields || {}); setMsg(j.error || "出了点问题，请再试一次。"); setBusy(false); return; }
       window.location.href = j.url; // 转去 DOKU（senangPay）付款
@@ -68,6 +76,15 @@ export default function Pay() {
             <p style={{ margin: 0, fontSize: 13, lineHeight: 2.1, color: C.mute }}>
               按下付款后会转去 senangPay-DOKU 的安全付款页面，可以选择 FPX 网上银行、信用卡 / 借记卡或电子钱包（Touch 'n Go、GrabPay、ShopeePay）。
             </p>
+            <div style={{ display: "flex", flexDirection: "column", gap: 14, padding: "18px 20px", background: C.panel, border: `1px solid ${errs.agree ? "#9A4A3A" : C.line}` }}>
+              <Check checked={agree.terms} on={tick("terms")}>
+                我已阅读并同意 <PL p={POLICIES.terms} />、<PL p={POLICIES.refund} /> 及 <PL p={POLICIES.shipping} />。
+              </Check>
+              <Check checked={agree.privacy} on={tick("privacy")}>
+                我已阅读并同意 <PL p={POLICIES.privacy} />，同意 Kata Zen 按照该政策收集及使用我的个人资料，以处理订单与配送。
+              </Check>
+              {errs.agree && <Err>{errs.agree}</Err>}
+            </div>
             {msg && <p role="alert" style={{ margin: 0, fontSize: 13, color: "#9A4A3A" }}>{msg}</p>}
             <button type="submit" disabled={busy} style={{ height: 56, background: C.ink, color: C.bg, border: "none", fontSize: 13, letterSpacing: "0.3em", cursor: busy ? "wait" : "pointer", opacity: busy ? 0.7 : 1 }}>
               {busy ? "正在前往付款…" : `付款 ${formatRM(priced.total)}`}
@@ -117,6 +134,17 @@ function Field({ label, v, on, err, type = "text", auto, ph, inputMode }) {
       <span style={labTxt}>{label}</span>
       <input type={type} value={v} onChange={on} autoComplete={auto} placeholder={ph} inputMode={inputMode} style={{ ...inp, borderBottomColor: err ? "#9A4A3A" : C.line2 }} />
       {err && <Err>{err}</Err>}
+    </label>
+  );
+}
+function PL({ p }) {
+  return <a href={p.path} target="_blank" rel="noopener" style={{ color: C.ink, textDecoration: "underline", textUnderlineOffset: 3 }}>{p.title}</a>;
+}
+function Check({ checked, on, children }) {
+  return (
+    <label style={{ display: "flex", gap: 12, alignItems: "flex-start", fontSize: 13, lineHeight: 1.9, color: C.ink, cursor: "pointer" }}>
+      <input type="checkbox" checked={checked} onChange={on} required style={{ width: 18, height: 18, margin: "4px 0 0", flex: "0 0 auto", accentColor: C.ink, cursor: "pointer" }} />
+      <span>{children}</span>
     </label>
   );
 }
