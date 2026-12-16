@@ -1,7 +1,7 @@
 import { Html, Head, Main, NextScript } from "next/document";
-export default function Document() {
+export default function Document(props) {
   return (
-    <Html lang="zh">
+    <Html lang={props.locale === "en" ? "en" : "zh"}>
       <Head>
         <link rel="icon" href="/favicon.ico" sizes="any" />
         <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />

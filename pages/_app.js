@@ -6,6 +6,7 @@ import HowToStatic from "../components/HowToStatic";
 import FooterStoreName from "../components/FooterStoreName";
 import ScrollTopOnNav from "../components/ScrollTopOnNav";
 import Seo from "../components/Seo";
+import PreviewBadge from "../components/PreviewBadge";
 import "../styles/globals.css";
 
 export default function App({ Component, pageProps }) {
@@ -19,6 +20,7 @@ export default function App({ Component, pageProps }) {
       <WhatsAppButton /><HowToStatic />
       <FooterStoreName />
       <ScrollTopOnNav />
+      <PreviewBadge />
     </CartProvider>
   );
 }

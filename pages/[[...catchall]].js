@@ -2,9 +2,19 @@ import { PlasmicComponent, PlasmicRootProvider, extractPlasmicQueryData } from "
 import Error from "next/error";
 import { useRouter } from "next/router";
 import { PLASMIC, plasmicConfigured } from "../plasmic-init";
+import { usePreview } from "../lib/preview";
+
+// Plasmic 的全局变体：Locale = English（英文版）、Preview = On（预览模式才看得到的内容）
+function variantsFor(locale, preview) {
+  const v = [];
+  if (locale === "en") v.push({ name: "Locale", value: "English" });
+  if (preview) v.push({ name: "Preview", value: "On" });
+  return v;
+}
 
 export default function PlasmicLoaderPage({ plasmicData, queryCache, notConfigured }) {
   const router = useRouter();
+  const preview = usePreview();
   if (notConfigured) {
     return (
       <div style={{ padding: 60, fontFamily: "sans-serif", lineHeight: 2 }}>
@@ -18,7 +28,8 @@ export default function PlasmicLoaderPage({ plasmicData, queryCache, notConfigur
   const pageMeta = plasmicData.entryCompMetas[0];
   return (
     <PlasmicRootProvider loader={PLASMIC} prefetchedData={plasmicData} prefetchedQueryData={queryCache}
-      pageRoute={pageMeta.path} pageParams={pageMeta.params} pageQuery={router.query}>
+      pageRoute={pageMeta.path} pageParams={pageMeta.params} pageQuery={router.query}
+      globalVariants={variantsFor(router.locale, preview)}>
       <PlasmicComponent component={pageMeta.displayName} />
     </PlasmicRootProvider>
   );
@@ -32,7 +43,8 @@ export const getStaticProps = async (context) => {
   if (!plasmicData) return { props: {}, notFound: true };
   const pageMeta = plasmicData.entryCompMetas[0];
   const queryCache = await extractPlasmicQueryData(
-    <PlasmicRootProvider loader={PLASMIC} prefetchedData={plasmicData} pageRoute={pageMeta.path} pageParams={pageMeta.params}>
+    <PlasmicRootProvider loader={PLASMIC} prefetchedData={plasmicData} pageRoute={pageMeta.path} pageParams={pageMeta.params}
+      globalVariants={variantsFor(context.locale, false)}>
       <PlasmicComponent component={pageMeta.displayName} />
     </PlasmicRootProvider>
   );
