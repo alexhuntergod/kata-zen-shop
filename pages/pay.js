@@ -1,10 +1,11 @@
 import Head from "next/head";
-import { useState } from "react";
+import { useState, useCallback } from "react";
 import Shell, { C, serif } from "../components/Shell";
 import { useCart } from "../components/cart";
 import { formatRM, PRODUCTS } from "../lib/catalog";
 import { MY_STATES, SHIP_NOTE } from "../lib/states";
 import { POLICIES } from "../lib/policies";
+import PolicyModal from "../components/PolicyModal";
 
 const FIELDS = { name: "", email: "", phone: "", address: "", postcode: "", city: "", state: "槟城 Penang", note: "" };
 
@@ -15,6 +16,8 @@ export default function Pay() {
   const [msg, setMsg] = useState("");
   const [busy, setBusy] = useState(false);
   const [agree, setAgree] = useState({ terms: false, privacy: false });
+  const [policy, setPolicy] = useState(null);
+  const closePolicy = useCallback(() => setPolicy(null), []);
   const tick = (k) => (e) => { setAgree({ ...agree, [k]: e.target.checked }); if (errs.agree) setErrs({ ...errs, agree: undefined }); if (msg) setMsg(""); };
   const set = (k) => (e) => { setF({ ...f, [k]: e.target.value }); if (errs[k]) setErrs({ ...errs, [k]: undefined }); if (msg) setMsg(""); };
 
@@ -78,10 +81,10 @@ export default function Pay() {
             </p>
             <div style={{ display: "flex", flexDirection: "column", gap: 14, padding: "18px 20px", background: C.panel, border: `1px solid ${errs.agree ? "#9A4A3A" : C.line}` }}>
               <Check checked={agree.terms} on={tick("terms")}>
-                我已阅读并同意 <PL p={POLICIES.terms} />、<PL p={POLICIES.refund} /> 及 <PL p={POLICIES.shipping} />。
+                我已阅读并同意 <PL p={POLICIES.terms} open={setPolicy} />、<PL p={POLICIES.refund} open={setPolicy} /> 及 <PL p={POLICIES.shipping} open={setPolicy} />。
               </Check>
               <Check checked={agree.privacy} on={tick("privacy")}>
-                我已阅读并同意 <PL p={POLICIES.privacy} />，同意 Kata Zen 按照该政策收集及使用我的个人资料，以处理订单与配送。
+                我已阅读并同意 <PL p={POLICIES.privacy} open={setPolicy} />，同意 Kata Zen 按照该政策收集及使用我的个人资料，以处理订单与配送。
               </Check>
               {errs.agree && <Err>{errs.agree}</Err>}
             </div>
@@ -117,6 +120,7 @@ export default function Pay() {
           </aside>
         </form>
       )}
+      <PolicyModal p={policy} onClose={closePolicy} />
     </Shell>
   );
 }
@@ -137,8 +141,9 @@ function Field({ label, v, on, err, type = "text", auto, ph, inputMode }) {
     </label>
   );
 }
-function PL({ p }) {
-  return <a href={p.path} target="_blank" rel="noopener" style={{ color: C.ink, textDecoration: "underline", textUnderlineOffset: 3 }}>{p.title}</a>;
+function PL({ p, open }) {
+  const show = (e) => { e.preventDefault(); e.stopPropagation(); open(p); };
+  return <a href={p.path} onClick={show} aria-haspopup="dialog" style={{ color: C.ink, textDecoration: "underline", textUnderlineOffset: 3, cursor: "pointer" }}>{p.title}</a>;
 }
 function Check({ checked, on, children }) {
   return (
