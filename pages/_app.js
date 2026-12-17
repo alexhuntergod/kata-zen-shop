@@ -7,6 +7,7 @@ import FooterStoreName from "../components/FooterStoreName";
 import ScrollTopOnNav from "../components/ScrollTopOnNav";
 import Seo from "../components/Seo";
 import PreviewBadge from "../components/PreviewBadge";
+import HeaderLangSwitch from "../components/HeaderLangSwitch";
 import "../styles/globals.css";
 
 export default function App({ Component, pageProps }) {
@@ -21,6 +22,7 @@ export default function App({ Component, pageProps }) {
       <FooterStoreName />
       <ScrollTopOnNav />
       <PreviewBadge />
+      <HeaderLangSwitch />
     </CartProvider>
   );
 }
