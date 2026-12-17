@@ -78,6 +78,22 @@ const PAGES = {
 
 const abs = (p) => (p && p.startsWith("http") ? p : SITE + (p || ""));
 
+// 给 Google 的配送与退货资料（跟《配送政策》《退款与退货政策》一致；政策改了这里也要改）
+// 配送：只限西马（马来西亚半岛），免运费。地区代码 = ISO 3166-2:MY（不含东马 12 沙巴、13 砂拉越、15 纳闽）
+const PENINSULAR = ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "14", "16"];
+const SHIPPING = {
+  "@type": "OfferShippingDetails",
+  shippingRate: { "@type": "MonetaryAmount", value: "0", currency: "MYR" },
+  shippingDestination: PENINSULAR.map((r) => ({ "@type": "DefinedRegion", addressCountry: "MY", addressRegion: r })),
+};
+// 退货：一经售出，恕不退货（损坏／瑕疵／发错货另按政策处理）
+const RETURNS = {
+  "@type": "MerchantReturnPolicy",
+  applicableCountry: "MY",
+  returnPolicyCategory: "https://schema.org/MerchantReturnNotPermitted",
+  merchantReturnLink: SITE + "/refund-policy",
+};
+
 function productJson(p, url, description) {
   const data = {
     "@context": "https://schema.org",
@@ -96,6 +112,8 @@ function productJson(p, url, description) {
       availability: "https://schema.org/InStock",
       itemCondition: "https://schema.org/NewCondition",
       seller: { "@type": "Organization", name: BRAND },
+      shippingDetails: SHIPPING,
+      hasMerchantReturnPolicy: RETURNS,
     },
   };
   return data;
