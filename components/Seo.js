@@ -11,7 +11,7 @@ const DEFAULT_IMAGE = "/products/bundle.webp";
 const PAGES = {
   "/": {
     title: "Kata Zen｜马来西亚头皮与护发专家 · 配方师亲自研发",
-    description: "Kata Zen 头皮与护发系列，由槟城配方师杨哥亲自研发：洗前头皮精华、洗发露、头皮精华水、护发乳与精华油。温和、天天可用，全马配送。",
+    description: "Kata Zen 头皮与护发系列，由槟城配方师杨哥亲自研发：洗前头皮精华、洗发露、头皮精华水、护发乳与精华油。温和、天天可用，西马免运费配送。",
   },
   "/products": {
     title: "全部产品与配套｜Kata Zen 护发系列",
