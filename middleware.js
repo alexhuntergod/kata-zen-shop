@@ -12,8 +12,11 @@ function adminGate(req) {
   const auth = req.headers.get("authorization") || "";
   if (auth.startsWith("Basic ")) {
     try {
-      const [, pass] = atob(auth.slice(6)).split(":");
-      if (pass === pw) return NextResponse.next();
+      // 用户名随便填；密码可以含冒号、中文等任何字符，前后空格会忽略
+      const bin = atob(auth.slice(6).trim());
+      const text = new TextDecoder().decode(Uint8Array.from(bin, (c) => c.charCodeAt(0)));
+      const pass = text.slice(text.indexOf(":") + 1);
+      if (pass === pw || pass.trim() === pw.trim()) return NextResponse.next();
     } catch {}
   }
   return new NextResponse("需要密码", { status: 401, headers: { "WWW-Authenticate": 'Basic realm="Kata Zen Admin", charset="UTF-8"' } });
