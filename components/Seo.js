@@ -11,7 +11,7 @@ const DEFAULT_IMAGE = "/products/bundle.webp";
 const PAGES = {
   "/": {
     title: "Kata Zen｜马来西亚头皮与护发专家 · 配方师亲自研发",
-    description: "Kata Zen 头皮与护发系列，由槟城配方师杨哥亲自研发：洗前头皮精华、洗发露、头皮精华水、护发乳与精华油。温和、天天可用，西马及沙巴免运费配送（沙巴内陆除外）。",
+    description: "Kata Zen 头皮与护发系列，由槟城配方师杨哥亲自研发：洗前头皮精华、洗发露、头皮精华水、护发乳与精华油。温和、天天可用，西马及东马免运费配送（部分偏远地区除外）。",
   },
   "/products": {
     title: "全部产品与配套｜Kata Zen 护发系列",
@@ -79,16 +79,17 @@ const PAGES = {
 const abs = (p) => (p && p.startsWith("http") ? p : SITE + (p || ""));
 
 // 给 Google 的配送与退货资料（跟《配送政策》《退款与退货政策》一致；政策改了这里也要改）
-// 配送：西马（半岛）+ 沙巴（内陆地区除外），免运费。（跟 lib/states.js 一致；改配送范围时两边都要改）
+// 配送：西马（半岛）+ 沙巴（内陆地区除外）+ 砂拉越主要城市，免运费。（跟 lib/states.js 一致；改配送范围时两边都要改）
 // 西马用州属代码 ISO 3166-2:MY；沙巴用邮区编号范围，跳过内陆地区（Keningau、Tambunan、Tenom 等）
 const PENINSULAR = ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "14", "16"];
+const SARAWAK_OK = [[93000, 93999], [94300, 94309], [95000, 95009], [96000, 96109], [96400, 96409], [97000, 97099], [97300, 97309], [98000, 98049], [98700, 98709]];
 const SABAH_OK = [[88000, 88999], [89050, 89649], [89660, 89719], [89730, 89739], [89750, 89759], [89770, 89799], [89810, 89849], [89860, 89899], [89910, 89949], [89960, 91999]];
 const SHIPPING = {
   "@type": "OfferShippingDetails",
   shippingRate: { "@type": "MonetaryAmount", value: "0", currency: "MYR" },
   shippingDestination: [
     ...PENINSULAR.map((r) => ({ "@type": "DefinedRegion", addressCountry: "MY", addressRegion: r })),
-    { "@type": "DefinedRegion", addressCountry: "MY", postalCodeRange: SABAH_OK.map(([a, b]) => ({ "@type": "PostalCodeRangeSpecification", postalCodeBegin: String(a), postalCodeEnd: String(b) })) },
+    { "@type": "DefinedRegion", addressCountry: "MY", postalCodeRange: [...SABAH_OK, ...SARAWAK_OK].map(([a, b]) => ({ "@type": "PostalCodeRangeSpecification", postalCodeBegin: String(a), postalCodeEnd: String(b) })) },
   ],
 };
 // 退货：一经售出，恕不退货（损坏／瑕疵／发错货另按政策处理）
