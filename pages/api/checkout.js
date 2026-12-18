@@ -1,7 +1,7 @@
 import { priceCart } from "../../lib/catalog";
 import { getConfig, createCheckout, newOrderId } from "../../lib/doku";
 import { saveOrder, updateOrder } from "../../lib/orders";
-import { MY_STATES } from "../../lib/states";
+import { MY_STATES, shippingAreaError } from "../../lib/states";
 import { POLICY_VERSION } from "../../lib/policies";
 
 const s = (v, max = 200) => String(v ?? "").trim().slice(0, max);
@@ -30,9 +30,12 @@ export default async function handler(req, res) {
   if (!/^\+?[0-9\s-]{9,15}$/.test(customer.phone)) errors.phone = "手机号码格式不对";
   if (!customer.address) errors.address = "请填写地址";
   if (!/^\d{5}$/.test(customer.postcode)) errors.postcode = "邮区编号是 5 位数字";
-  else if (/^(8[7-9]|9[0-1]|9[3-8])/.test(customer.postcode)) errors.postcode = "目前只配送西马，这是东马的邮区编号";
   if (!customer.city) errors.city = "请填写城市";
   if (!MY_STATES.includes(customer.state)) errors.state = "请选择州属";
+  else if (!errors.postcode) {
+    const area = shippingAreaError(customer.state, customer.postcode);
+    if (area) errors[area.field] = area.msg;
+  }
   const agree = body.agree || {};
   if (agree.terms !== true || agree.privacy !== true) errors.agree = "请先勾选同意以下条款与政策，才能继续付款。";
   if (Object.keys(errors).length) return res.status(400).json({ error: "资料不完整", fields: errors });
@@ -53,7 +56,7 @@ export default async function handler(req, res) {
 
   // 运费要加进 DOKU 的明细，让明细加总 = 订单金额
   const lines = priced.shipping
-    ? [...priced.lines, { id: "shipping", nameEn: "Shipping (West Malaysia)", qty: 1, unit: priced.shipping }]
+    ? [...priced.lines, { id: "shipping", nameEn: "Shipping", qty: 1, unit: priced.shipping }]
     : priced.lines;
 
   try {
