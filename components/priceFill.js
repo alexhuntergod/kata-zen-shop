@@ -22,7 +22,8 @@ function productFor(el) {
 }
 
 // 页面最上方的运费横幅（Plasmic 里原本是「全马订单满 RM[金额] 免运费」）
-const BANNER_RE = /^全马订单满.*免运费$/;
+// Plasmic 里的横幅文字：旧版「全马订单满 RM[金额] 免运费」或新版「西马及东马运费 RM12 免运费 · …」都会被换成下面的样式
+const BANNER_RE = /^(全马订单满.*免运费|西马及东马运费 RM12 免运费.*)$/;
 export const BANNER = "西马及东马运费 RM12 免运费 · 部分东马偏远地区除外";
 // 横幅实际显示的版本：RM12 加删除线，表示现在免运费
 const BANNER_HTML = '西马及东马运费 <s style="opacity:.65">RM12</s> 免运费 · 部分东马偏远地区除外';
