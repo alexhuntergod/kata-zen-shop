@@ -1,5 +1,5 @@
 // 网站门口的检查：
-// 1. /admin 订单后台：用 ADMIN_PASSWORD 保护（用户名随便填）
+// 1. /admin 订单后台（和 /api/admin/*）：用 ADMIN_PASSWORD 保护（用户名随便填）
 // 2. 预览模式：?preview=密码 打开、?preview=off 关闭（密码 = Netlify 环境变量 PREVIEW_KEY）
 // 3. 英文版（/en/…）：还没公开时（NEXT_PUBLIC_ENGLISH_SITE 不是 on），只有预览模式的浏览器能看，其他人自动转回中文版
 import { NextResponse } from "next/server";
@@ -26,6 +26,7 @@ const SKIP = /^\/(api\/|_next\/|plasmic-host)|\.[a-zA-Z0-9]+$/;
 
 export function middleware(req) {
   const url = req.nextUrl;
+  if (url.pathname.startsWith("/api/admin/")) return adminGate(req);
   if (SKIP.test(url.pathname)) return NextResponse.next();
 
   if (url.pathname === "/admin" || url.pathname.startsWith("/admin/")) return adminGate(req);
