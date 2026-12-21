@@ -33,7 +33,7 @@ export async function getServerSideProps({ query }) {
 }
 
 const COPY = {
-  paid: ["THANK YOU", "付款成功", "谢谢你。我们会尽快为你包装寄出，订单确认会寄到你的电邮。"],
+  paid: ["THANK YOU", "付款成功", "谢谢你。我们会在 1–2 个工作天内为你包装寄出，发货后会把追踪编号寄到你的电邮。"],
   pending: ["PROCESSING", "付款处理中", "付款还在确认中。确认后我们会通知你，不需要重复付款。"],
   failed: ["PAYMENT FAILED", "付款没有成功", "这次付款没有完成，购物袋里的东西还在，可以再试一次。"],
   invalid: ["ERROR", "无法确认付款结果", "我们找不到这笔订单。如果已经扣款，请 WhatsApp 我们，附上订单编号。"],
