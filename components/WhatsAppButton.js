@@ -1,8 +1,25 @@
+import { useEffect } from "react";
+
 // 右下角常驻的 WhatsApp 按钮（每一页都会出现）
-// 要改链接：改 WA_LINK。要改颜色：改 .kz-wa 里的 background（底色）和 color（图标颜色）。
-const WA_LINK = "https://wa.link/pn37nz";
+// 要改号码或预设讯息：改 WA_NUMBER / WA_TEXT。要改颜色：改 .kz-wa 里的 background（底色）和 color（图标颜色）。
+export const WA_NUMBER = "601128579738";
+export const WA_TEXT = "哈喽，我对你的产品有兴趣";
+export const WA_LINK = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(WA_TEXT)}`;
+
+// Plasmic 页面页脚里的「WhatsApp 咨询」是各页自己的 Embed HTML，可能还是旧链接。
+// 这里统一把旧链接换成 WA_LINK，以后换号码只需改上面一处。
+const OLD_WA = /^https?:\/\/(wa\.link\/pn37nz|(api\.whatsapp\.com\/send\?phone=|wa\.me\/)60125197749)/;
 
 export default function WhatsAppButton() {
+  useEffect(() => {
+    const fix = () => document.querySelectorAll("a[href]").forEach((a) => {
+      if (OLD_WA.test(a.getAttribute("href"))) a.setAttribute("href", WA_LINK);
+    });
+    fix();
+    const mo = new MutationObserver(fix);
+    mo.observe(document.body, { childList: true, subtree: true });
+    return () => mo.disconnect();
+  }, []);
   return (
     <>
       <a className="kz-wa" href={WA_LINK} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp 咨询">
